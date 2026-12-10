@@ -509,15 +509,6 @@ namespace Landis.Extension.SocialClimateFire
                 PlugIn.ModelCore.UI.WriteLine("NOTE: FINE FUELS NOT OPERATIONAL.  DEFAULT IS ZERO.");
             }
 
-            // LADDER FUELS ************************
-            double ladderFuelBiomass = 0.0;
-            foreach (ISpeciesCohorts speciesCohorts in SiteVars.Cohorts[site])
-                foreach (ICohort cohort in speciesCohorts)
-                    if (PlugIn.Parameters.LadderFuelSpeciesList.Contains(cohort.Species) && cohort.Data.Age <= PlugIn.Parameters.LadderFuelMaxAge)
-                        ladderFuelBiomass += cohort.Data.Biomass;
-            // End LADDER FUELS ************************
-
-
             // SUPPRESSION ************************
             double suppressEffect = 1.0; // 1.0 = no effect
             double fwi1 = 0.0;
